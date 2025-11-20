@@ -1,38 +1,238 @@
-.App {
-  text-align: center;
+:root{
+  --accent:#e63946;
+  --muted:#6b7280;
+  --bg:#0f1724;
+  --card:#fff;
+  --maxw:1100px;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+*{box-sizing:border-box}
+body{font-family:Inter, system-ui, Arial; margin:0; background:#f6f7fb; color:#111}
+
+
+.navbar{
+  display:flex; align-items:center; justify-content:space-between;
+  padding:12px 20px; background:#fff; box-shadow:0 2px 6px rgba(15,23,36,0.06);
+  position:sticky; top:0; z-index:100
+}
+.logo{font-weight:700; color:#0f1724}
+.nav-center{display:flex; gap:20px}
+.nav-center a{color:#111; text-decoration:none; font-weight:600; padding:8px 6px; border-radius:6px}
+.nav-center a.active, .nav-center a:hover{background:#f0f2f6}
+.nav-right .btn.join{background:var(--accent); color:#fff; border:none; padding:8px 14px; border-radius:6px}
+
+
+.hero{background:#0b0f14; color:white; padding:80px 20px; text-align:center}
+.hero-inner{max-width:var(--maxw); margin:0 auto}
+.hero h1{font-size:36px; margin:0 0 8px; letter-spacing:1px}
+.hero-sub{color:#d0d6df; margin-bottom:16px}
+.hero-actions .btn{display:inline-block; margin:8px; padding:10px 16px; border-radius:6px; text-decoration:none}
+.btn{cursor:pointer}
+.btn.primary, .btn.primary:link{background:var(--accent); color:#fff}
+.btn.outline{border:2px solid rgba(255,255,255,0.12); color:#fff; background:transparent}
+
+
+.trainers{max-width:var(--maxw); margin:36px auto; padding:0 20px}
+.trainer-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:20px}
+.trainer-card{background:#fff; border-radius:10px; overflow:hidden; box-shadow:0 6px 18px rgba(12,18,24,0.06); display:flex; flex-direction:column}
+.trainer-card img{width:100%; height:200px; object-fit:cover}
+.trainer-body{padding:14px}
+.trainer-body h4{margin:0 0 6px}
+.trainer-body .spec{color:var(--muted); font-size:14px; margin-bottom:8px}
+.trainer-actions{margin-top:10px}
+.btn.small{padding:8px 10px; border-radius:6px; background:var(--accent); color:#fff; border:none}
+
+.booking{display:flex; gap:22px; max-width:var(--maxw); margin:36px auto; padding:0 20px}
+.booking-left{flex:1; background:#fff; padding:18px; border-radius:10px; box-shadow:0 8px 24px rgba(12,18,24,0.06)}
+.booking-right{width:320px; background:#fff; padding:18px; border-radius:10px; box-shadow:0 8px 24px rgba(12,18,24,0.06)}
+.booking-form input, .booking-form select, .booking-form textarea{width:100%; padding:10px; margin:8px 0; border-radius:6px; border:1px solid #e6e9ee}
+.booking-form .btn.primary{width:100%; margin-top:6px}
+
+
+.booking-list{list-style:none; padding:0; margin:12px 0}
+.booking-list li{display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px dashed #eee}
+
+
+.site-footer{display:flex; justify-content:space-between; align-items:center; padding:20px; background:#fff; margin-top:40px}
+
+
+@media (max-width: 1000px){
+  .trainer-grid{grid-template-columns:repeat(2,1fr)}
+  .booking{flex-direction:column}
+  .booking-right{width:100%}
+}
+@media (max-width:640px){
+  .nav-center{display:none}
+  .trainer-grid{grid-template-columns:1fr}
+  .hero h1{font-size:26px}
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0,0,0,0.6);
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
+  z-index: 1000;
+}
+
+
+.modal {
+  background: #fff;
+  padding: 2rem;
+  border-radius: 12px;
+  max-width: 400px;
+  width: 90%;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+  text-align: center;
+}
+.modal-close{
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    background: transparent;
+    border: none ;
+    font-size: 1.8rem;
+    cursor: pointer;
+    color: #555;
+    transition: color 0.2s;
+}
+.modal-close:hover{
+    color: #000;
+}
+
+.modal h2 {
+  margin-bottom: 1rem;
+}
+
+.modal input {
+  display: block;
+  width: 100%;
+  margin: 0.5rem 0;
+  padding: 0.6rem;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+.modal-actions {
+  margin-top: 1rem;
+  display: flex;
+  justify-content: space-between;
+}
+
+.btn.primary {
+  background: #ff4d4d;
+  color: #fff;
+}
+
+.btn.secondary {
+  background: #ddd;
+  color: #333;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.btn.primary:hover{
+    background: #e04e00;
+}
+.btn.secondary:hover{
+    background: #ccc;
+}
+
+.classes-container {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  justify-content: center; 
+  margin-top: 20px;
+}
+
+
+.class-card {
+  width: 200px;
+  text-align: center;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1); 
+  background-color: #fff; 
+  transition: transform 0.2s, box-shadow 0.2s;
+  cursor: pointer;
+}
+
+.class-card img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+}
+
+.class-card h3 {
+  margin: 10px 0 5px;
+}
+
+.class-card p {
+  font-size: 0.9rem;
+  color: #555;
+  margin-bottom: 10px;
+}
+
+
+.class-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+}
+.shop-container{
+  display: flex;
+  gap: 20px;
+  flex-wrap:wrap;
+  justify-content: center;
+  margin-top: 20px;
+ 
+}
+.shop-card{
+  background: white;
+  border-radius: 10px;
+  height: 350px;
+  width: 200px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  
+  
+
+}
+.shop-card img{
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+}
+.shop-price{
+  color: gray;
+}
+.shp-btn-contain{
+  margin-top: auto;
+  padding: 1rem;
+}
+.shp-btn{
+  background-color: #e74c3c;
   color: white;
-}
+  display: flex;
+  justify-self: flex-end;
+  width: 60px;
+  height: 30px;
+  justify-content: center;
+  margin-top: 3px;
+  cursor: pointer;
+  border-radius:5px ;
+  border: none;
 
-.App-link {
-  color: #61dafb;
-}
+ 
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+ 
 }
